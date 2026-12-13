@@ -9,963 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FAF6F0;
-      --surface-low: #F4EFE6;
-      --surface: #EDE6DA;
-      --surface-lowest: #FFFFFF;
-      --primary: #215545;
-      --on-primary: #FFFFFF;
-      --primary-container: #3B6E5C;
-      --mint: #B7EED7;
-      --secondary: #9A442D;
-      --secondary-container: #FFDAD0;
-      --on-secondary-container: #5D1805;
-      --ink: #1C1B18;
-      --ink-muted: #444843;
-      --outline: #C4C8BF;
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --shadow-soft: 0 22px 55px -20px rgba(33, 85, 69, 0.16);
-      --shadow-card: 0 10px 30px -12px rgba(28, 27, 24, 0.08);
-      --gold: #D99B26;
-      --terracotta: #E07A5F;
-      --lavender: #8F7FB8;
-    }
-
-    html.dark {
-      --bg: #131412;
-      --surface-low: #1C1D1A;
-      --surface: #21221F;
-      --surface-lowest: #191A17;
-      --primary: #9CD2BC;
-      --on-primary: #00382A;
-      --primary-container: #3B6E5C;
-      --mint: #B7EED7;
-      --secondary: #FFB4A1;
-      --secondary-container: #7F301B;
-      --on-secondary-container: #FFDAD0;
-      --ink: #E6E2DA;
-      --ink-muted: #C4C8BF;
-      --outline: #444843;
-      --glass-bg: rgba(28, 29, 26, 0.76);
-      --glass-border: rgba(156, 210, 188, 0.22);
-      --shadow-soft: 0 24px 60px -18px rgba(0, 0, 0, 0.55);
-      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(33, 85, 69, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(154, 68, 45, 0.07) 0%, transparent 38%),
-        radial-gradient(circle at 50% 85%, rgba(143, 127, 184, 0.06) 0%, transparent 45%);
-    }
-
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', Georgia, serif;
-      letter-spacing: -0.02em;
-    }
-
-    .mono {
-      font-family: 'Fira Code', monospace;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Floating Liquid-Glass Nav */
-    .nav-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 50;
-      padding: 0 16px;
-      margin-top: 14px;
-    }
-
-    .navbar {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 999px;
-      padding: 10px 14px 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--ink);
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--on-primary);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--outline);
-      background: var(--surface-low);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 12px 22px;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: 0 12px 24px -10px rgba(33, 85, 69, 0.45);
-    }
-
-    .btn-secondary {
-      background: var(--surface-low);
-      color: var(--ink);
-      border: 1px solid var(--outline);
-    }
-
-    .btn-sm {
-      padding: 9px 16px;
-      font-size: 0.88rem;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.35rem, 4.7vw, 3.65rem);
-      line-height: 1.08;
-      margin-bottom: 20px;
-      color: var(--ink);
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--primary);
-    }
-
-    .hero-copy {
-      font-size: 1.08rem;
-      color: var(--ink-muted);
-      max-width: 540px;
-      margin-bottom: 28px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .release-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 22px;
-    }
-
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2E8B57;
-      box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.18);
-      flex-shrink: 0;
-    }
-
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .trust-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Real Stillspace Android App Frame */
-    .phone-stage {
-      display: flex;
-      justify-content: center;
-      position: relative;
-    }
-
-    .phone-aura {
-      position: absolute;
-      width: 340px;
-      height: 380px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(33, 85, 69, 0.24), transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      filter: blur(26px);
-      pointer-events: none;
-    }
-
-    .phone-frame {
-      position: relative;
-      width: 344px;
-      height: 672px;
-      background: var(--bg);
-      border: 9px solid #1C1B18;
-      border-radius: 44px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    html.dark .phone-frame {
-      border-color: #2B2D29;
-    }
-
-    .phone-statusbar {
-      padding: 10px 18px 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .phone-camera {
-      position: absolute;
-      left: 50%;
-      top: 8px;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #1C1B18;
-    }
-
-    html.dark .phone-camera {
-      background: #0E0F0D;
-    }
-
-    /* Real StillspaceTopBar */
-    .app-topbar {
-      padding: 6px 14px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .app-brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
-      font-size: 1.04rem;
-      color: var(--ink);
-    }
-
-    .app-logo-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--on-primary);
-      display: grid;
-      place-items: center;
-    }
-
-    .app-top-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .app-streak-chip {
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-    }
-
-    .app-circle-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    /* Scrollable App Content */
-    .app-viewport {
-      flex: 1;
-      overflow-y: auto;
-      padding: 4px 14px 92px;
-      scrollbar-width: none;
-    }
-
-    .app-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    .phone-screen {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .app-hero-copy {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 2px 0;
-    }
-
-    .app-greeting-kicker {
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-    }
-
-    .app-hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.38rem;
-      font-weight: 600;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-
-    .app-hero-sub {
-      font-size: 0.72rem;
-      line-height: 1.36;
-      color: var(--ink-muted);
-    }
-
-    .app-banner-card {
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      box-shadow: 0 4px 14px -6px rgba(28, 27, 24, 0.12);
-    }
-
-    .app-banner-img {
-      width: 100%;
-      height: 108px;
-      object-fit: cover;
-      display: block;
-      background: linear-gradient(135deg, #DCE5DF, #EDE6DA);
-    }
-
-    .app-banner-bar {
-      background: var(--surface-lowest);
-      padding: 8px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .app-listen-pill {
-      border: none;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      background: var(--surface);
-      color: var(--ink);
-      transition: all 0.15s ease;
-    }
-
-    .app-listen-pill.playing {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .app-section-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .app-seg-control {
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      border-radius: 999px;
-      padding: 3px;
-      display: inline-flex;
-      gap: 2px;
-    }
-
-    .app-seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .app-seg-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .app-mood-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .app-mood-card {
-      border-radius: 16px;
-      padding: 11px;
-      border: 1px solid var(--outline);
-      background: var(--surface-lowest);
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      transition: all 0.15s ease;
-    }
-
-    .app-mood-card.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      box-shadow: 0 8px 16px -8px rgba(33, 85, 69, 0.55);
-    }
-
-    .app-mood-card .m-sub {
-      font-size: 0.64rem;
-      opacity: 0.78;
-      font-weight: 600;
-    }
-
-    .app-mood-card .m-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .mini-card {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline);
-      border-radius: 18px;
-      padding: 12px;
-    }
-
-    .mini-card-soft {
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      border-radius: 16px;
-      padding: 10px 12px;
-    }
-
-    .phone-quote {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.94rem;
-      font-weight: 600;
-      line-height: 1.32;
-      margin-top: 4px;
-    }
-
-    .phone-author {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-top: 6px;
-    }
-
-    .persona-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .persona-btn {
-      border-radius: 16px;
-      border: 1px solid var(--outline);
-      background: var(--surface-lowest);
-      color: var(--ink);
-      padding: 9px 5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      font-family: 'Nunito', sans-serif;
-    }
-
-    .persona-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    .chat-bubble {
-      border-radius: 14px;
-      padding: 9px 11px;
-      font-size: 0.72rem;
-      line-height: 1.4;
-    }
-
-    .chat-user {
-      background: var(--primary);
-      color: var(--on-primary);
-      align-self: flex-end;
-      max-width: 82%;
-    }
-
-    .chat-ai {
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      color: var(--ink);
-      align-self: flex-start;
-      max-width: 90%;
-    }
-
-    /* Real Floating Liquid Glass Bottom Nav inside phone */
-    .phone-nav-dock {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      z-index: 10;
-    }
-
-    .phone-nav-pill {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 999px;
-      padding: 4px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
-      box-shadow: 0 12px 28px -8px rgba(33, 85, 69, 0.28);
-    }
-
-    .phone-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.16s ease;
-    }
-
-    .phone-tab.active {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .phone-gesture-bar {
-      width: 96px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: var(--outline);
-      margin: 6px auto 0;
-      opacity: 0.7;
-    }
-
-    /* Sections */
-    .section {
-      padding: 64px 0;
-    }
-
-    .section-head {
-      max-width: 660px;
-      margin-bottom: 34px;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      color: var(--secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      line-height: 1.16;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--ink-muted);
-      font-size: 1.02rem;
-    }
-
-    /* Bento Features */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--surface-low);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      margin-bottom: 4px;
-      border: 1px solid var(--outline);
-    }
-
-    .card h3 {
-      font-size: 1.24rem;
-      line-height: 1.25;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-
-    .mini-pill {
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    /* Download Box (KatMusic-style release hub) */
-    .download-panel {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline);
-      border-radius: 30px;
-      padding: 34px;
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .apk-box {
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      border-radius: 22px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .apk-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .meta-cell {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .meta-val {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    /* Steps / Install Guide */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .step-card {
-      background: var(--surface-low);
-      border: 1px solid var(--outline);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--on-primary);
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .step-card h4 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--outline);
-      padding: 32px 0 44px;
-      margin-top: 32px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--ink-muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-weight: 700;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary);
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid,
-      .download-panel {
-        grid-template-columns: 1fr;
-      }
-      .bento-grid,
-      .steps-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .bento-grid,
-      .steps-grid,
-      .apk-meta-grid {
-        grid-template-columns: 1fr;
-      }
-      .download-panel {
-        padding: 22px;
-      }
-      .hero {
-        padding: 36px 0 44px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- Floating Liquid Glass Navbar -->
   <div class="nav-wrap">
     <nav class="navbar" aria-label="Primary navigation">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
@@ -977,40 +30,70 @@
         <a href="#features">Features</a>
         <a href="#download">Download</a>
         <a href="#install">Install Guide</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
         <a href="https://github.com/Atixshay/stillspace" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Warm Oat or Night theme" title="Switch theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
-          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
+
         <a id="navDownloadBtn"
            class="btn btn-primary btn-sm"
            data-apk-download="true"
            href="https://github.com/Atixshay/stillspace/releases/download/Releases/app-debug.apk"
            download="app-debug.apk">Get APK</a>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
       </div>
     </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="#download">Download APK</a>
+      <a href="#install">Install Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="https://github.com/Atixshay/stillspace" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
   </div>
 
   <!-- Hero Section -->
   <header class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="hero-intro">
         <div class="eyebrow mono">ANDROID 7.0+ · PRIVATE WELLNESS SANCTUARY</div>
         <h1>A quiet sanctuary for your <em>mind, mood,</em> and daily reflections.</h1>
         <p class="hero-copy">
           Track how your days really feel, unwind with built-in Rainy Lo-Fi &amp; ASMR soundscapes, read author-attributed affirmations, receive weekly and monthly Mood Sheets in your Gmail, and talk things through with Chikara AI.
         </p>
 
-        <div class="release-pill mono" id="heroReleaseStatus">
-          <span class="dot-live"></span>
-          <span id="heroReleaseText">Latest Android Release · Tag: Releases</span>
+        <div class="hero-stats-row">
+          <div class="release-pill mono" id="heroReleaseStatus">
+            <span class="dot-live"></span>
+            <span id="heroReleaseText">Latest Android Release · Tag: Releases</span>
+          </div>
+          <div class="release-pill mono" title="Total APK downloads via GitHub Releases API">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            <span id="heroDownloadCount">Loading downloads...</span>
+          </div>
         </div>
 
         <div class="hero-cta">
@@ -1095,9 +178,9 @@
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../app/src/main/res/drawable/img_sanctuary_banner.jpg';}else{this.style.display='none';}"
                      alt="Sunlit cozy window nook with sage plants and warm tea" />
                 <div class="app-banner-bar">
-                  <div style="display:flex; align-items:center; gap:5px; font-size:0.7rem; font-weight:700;">
+                  <div style="display:flex; align-items:center; gap:5px; font-size:0.68rem; font-weight:700; min-width:0;">
                     <span style="color:var(--primary);">♪</span>
-                    <span>Rain on sage leaves · Lo-fi</span>
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Rain on sage leaves · Lo-fi</span>
                   </div>
                   <button class="app-listen-pill" id="appListenToggle" type="button">▶ Listen</button>
                 </div>
@@ -1105,7 +188,7 @@
 
               <!-- Mood check-in + Daily / Weekly / Monthly switcher -->
               <div class="app-section-row">
-                <span style="font-size:0.9rem; font-weight:800;">Mood check-in</span>
+                <span style="font-size:0.88rem; font-weight:800;">Mood check-in</span>
                 <div class="app-seg-control">
                   <button class="app-seg-btn active" data-home-subtab="daily" type="button">Daily</button>
                   <button class="app-seg-btn" data-home-subtab="weekly" type="button">Weekly</button>
@@ -1158,13 +241,13 @@
                   <span class="mono" style="font-size:0.68rem; color:var(--primary);">6/7 days</span>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center;">
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.68rem;">✿</div><div style="font-size:0.58rem;margin-top:2px;">M</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-size:0.68rem;">☀</div><div style="font-size:0.58rem;margin-top:2px;">T</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.68rem;">☁</div><div style="font-size:0.58rem;margin-top:2px;">W</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.68rem;">✿</div><div style="font-size:0.58rem;margin-top:2px;">T</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-size:0.68rem;">≈</div><div style="font-size:0.58rem;margin-top:2px;">F</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.68rem;">✿</div><div style="font-size:0.58rem;margin-top:2px;">S</div></div>
-                  <div><div style="width:28px;height:28px;border-radius:50%;margin:0 auto;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:0.68rem;">✿</div><div style="font-size:0.58rem;font-weight:800;margin-top:2px;">S</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.66rem;">✿</div><div style="font-size:0.56rem;margin-top:2px;">M</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-size:0.66rem;">☀</div><div style="font-size:0.56rem;margin-top:2px;">T</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.66rem;">☁</div><div style="font-size:0.56rem;margin-top:2px;">W</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.66rem;">✿</div><div style="font-size:0.56rem;margin-top:2px;">T</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-size:0.66rem;">≈</div><div style="font-size:0.56rem;margin-top:2px;">F</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--surface-low);display:grid;place-items:center;font-size:0.66rem;">✿</div><div style="font-size:0.56rem;margin-top:2px;">S</div></div>
+                  <div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:0.66rem;">✿</div><div style="font-size:0.56rem;font-weight:800;margin-top:2px;">S</div></div>
                 </div>
               </div>
 
@@ -1417,11 +500,11 @@
       <div class="download-panel">
         <div>
           <div class="section-kicker mono">Official Android Release</div>
-          <h2 class="serif" style="font-size: clamp(1.85rem, 3vw, 2.4rem); margin-bottom: 12px;">Download Stillspace for Android</h2>
+          <h2 class="serif" style="font-size: clamp(1.75rem, 3vw, 2.4rem); margin-bottom: 12px;">Download Stillspace for Android</h2>
           <p style="color: var(--ink-muted); margin-bottom: 20px;">
             Get the latest Android APK directly from the official GitHub Releases page. Built cleanly for modern Android devices with Material 3 edge-to-edge support.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <div class="download-actions">
             <a id="primaryReleaseDownload"
                class="btn btn-primary"
                data-apk-download="true"
@@ -1445,7 +528,7 @@
         </div>
 
         <div class="apk-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-weight:800; font-size:1rem;">Android Package (APK)</span>
             <span class="mini-pill mono" id="releaseTagChip">Tag: Releases</span>
           </div>
@@ -1460,6 +543,10 @@
               <div class="meta-val mono" id="assetSize">GitHub Release</div>
             </div>
             <div class="meta-cell">
+              <div class="meta-label">Downloads</div>
+              <div class="meta-val mono" id="assetDownloads">Loading...</div>
+            </div>
+            <div class="meta-cell">
               <div class="meta-label">Compatibility</div>
               <div class="meta-val">Android 7.0 – 16</div>
             </div>
@@ -1467,9 +554,13 @@
               <div class="meta-label">Architecture</div>
               <div class="meta-val">Universal APK</div>
             </div>
+            <div class="meta-cell">
+              <div class="meta-label">Source</div>
+              <div class="meta-val">GitHub API Live</div>
+            </div>
           </div>
 
-          <div id="assetDigestRow" style="font-size:0.78rem; color:var(--ink-muted);" class="mono">
+          <div id="assetDigestRow" class="digest-row mono">
             Verified via GitHub Releases · https://github.com/Atixshay/stillspace/releases/tag/Releases
           </div>
         </div>
@@ -1483,7 +574,7 @@
           <div class="step-card">
             <span class="step-num">1</span>
             <h4>Download the APK</h4>
-            <p>Tap <strong>Download Android APK</strong> above (or pick the <code>.apk</code> file under <strong>Assets</strong> on the GitHub Release page).</p>
+            <p>Tap <strong>Download Android APK</strong> above to start downloading the latest <code>.apk</code> build directly to your device.</p>
           </div>
           <div class="step-card">
             <span class="step-num">2</span>
@@ -1502,41 +593,24 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong class="serif" style="color:var(--ink); font-size:1.05rem;">Stillspace</strong> · A calm space for your mind.
+      <div class="footer-brand-block">
+        <div><strong class="serif" style="color:var(--ink); font-size:1.05rem;">Stillspace</strong> · A calm space for your mind.</div>
+        <div class="footer-credits">Developed by Atishay and Vedika</div>
       </div>
       <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
         <a href="https://github.com/Atixshay/stillspace/releases/tag/Releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/Atixshay/stillspace" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#features">Features</a>
-        <a href="#install">Install Guide</a>
       </div>
     </div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
     (function () {
-      const root = document.documentElement;
-      const toggle = document.getElementById('themeToggle');
-      const sun = document.getElementById('themeIconSun');
-      const moon = document.getElementById('themeIconMoon');
-
-      function applyTheme(dark) {
-        root.classList.toggle('dark', dark);
-        sun.style.display = dark ? 'block' : 'none';
-        moon.style.display = dark ? 'none' : 'block';
-      }
-
-      const savedTheme = localStorage.getItem('stillspace_web_theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
-
-      toggle.addEventListener('click', () => {
-        const nextDark = !root.classList.contains('dark');
-        applyTheme(nextDark);
-        localStorage.setItem('stillspace_web_theme', nextDark ? 'dark' : 'light');
-      });
-
       // Interactive phone tabs (Home, Journal, Chikara, Circle)
       const tabs = document.querySelectorAll('.phone-tab');
       const screens = document.querySelectorAll('.phone-screen');
@@ -1680,78 +754,6 @@
           previewMoodLabel.textContent = info.label;
           previewQuote.textContent = info.quote;
           previewAuthor.textContent = info.author;
-        });
-      });
-
-      // Direct APK asset resolution & in-place download (no redirect to GitHub UI)
-      const fallbackApkUrl = 'https://github.com/Atixshay/stillspace/releases/download/Releases/app-debug.apk';
-      let resolvedApkUrl = fallbackApkUrl;
-      let resolvedApkName = 'app-debug.apk';
-
-      const releaseLookupPromise = (async function resolveReleaseApk() {
-        const endpoints = [
-          'https://api.github.com/repos/Atixshay/stillspace/releases/tags/Releases',
-          'https://api.github.com/repos/Atixshay/stillspace/releases/latest'
-        ];
-        for (const endpoint of endpoints) {
-          try {
-            const res = await fetch(endpoint);
-            if (!res.ok) continue;
-            const release = await res.json();
-            if (!release || !Array.isArray(release.assets)) continue;
-            const apkAsset = release.assets.find(
-              (a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk')
-            );
-            if (!apkAsset || !apkAsset.browser_download_url) continue;
-
-            resolvedApkUrl = apkAsset.browser_download_url;
-            resolvedApkName = apkAsset.name;
-            const sizeMb = apkAsset.size ? (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB' : 'Available';
-
-            document.querySelectorAll('[data-apk-download="true"]').forEach((el) => {
-              el.href = resolvedApkUrl;
-              el.setAttribute('download', resolvedApkName);
-            });
-            document.getElementById('heroDownloadLabel').textContent = 'Download ' + resolvedApkName + ' (' + sizeMb + ')';
-            document.getElementById('primaryApkButtonText').textContent = 'Download ' + resolvedApkName;
-            document.getElementById('assetFileName').textContent = resolvedApkName;
-            document.getElementById('assetSize').textContent = sizeMb;
-            if (release.tag_name) {
-              document.getElementById('releaseTagChip').textContent = 'Tag: ' + release.tag_name;
-              document.getElementById('heroReleaseText').textContent = (release.name || 'Latest Android Release') + ' · ' + sizeMb;
-            }
-            if (apkAsset.digest) {
-              document.getElementById('assetDigestRow').textContent = apkAsset.digest;
-            }
-            return resolvedApkUrl;
-          } catch (_) {
-            // Try next endpoint or fallback
-          }
-        }
-        return resolvedApkUrl;
-      })();
-
-      function triggerDirectDownload(url, fileName) {
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', fileName || 'app-debug.apk');
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
-
-      const statusNotice = document.getElementById('downloadStatusNotice');
-      const heroStatusText = document.getElementById('heroReleaseText');
-
-      document.querySelectorAll('[data-apk-download="true"]').forEach((btn) => {
-        btn.addEventListener('click', async (e) => {
-          e.preventDefault();
-          if (statusNotice) statusNotice.textContent = 'Starting download for ' + resolvedApkName + '...';
-          if (heroStatusText) heroStatusText.textContent = 'Starting download: ' + resolvedApkName + '...';
-          await releaseLookupPromise;
-          triggerDirectDownload(resolvedApkUrl, resolvedApkName);
-          if (statusNotice) statusNotice.textContent = 'Download started (' + resolvedApkName + '). Check your browser downloads.';
         });
       });
     })();
